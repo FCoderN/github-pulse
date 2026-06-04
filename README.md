@@ -1,4 +1,4 @@
-# 📡 GitHub Pulse
+# GitHub Pulse
 
 > Un dashboard que muestra el pulso de GitHub en tiempo real: los repositorios que están despegando, los desarrolladores más seguidos y los lenguajes que dominan la conversación. Construido con React y la API pública de GitHub.
 
@@ -6,7 +6,7 @@
 
 ---
 
-## ✨ Qué hace
+## Qué hace
 
 - **Repositorios en auge** — los repos más estrellados creados en los últimos 7, 30 o 90 días.
 - **Filtro por lenguaje** — explora las tendencias de JavaScript, Python, Rust, Go y más.
@@ -16,26 +16,7 @@
 
 ---
 
-## 🧠 Decisiones técnicas (lo interesante)
-
-Este proyecto es de **solo frontend**, y eso obliga a resolver bien dos problemas reales:
-
-### 1. La API de GitHub no tiene "trending" oficial
-
-`github.com/trending` es una página interna de GitHub, no un endpoint de la API. La solución: usar la **Search API** buscando repos por fecha de creación reciente ordenados por estrellas (`created:>FECHA sort:stars`), que funciona como un proxy fiel de "tendencia". Es la misma técnica que usan muchos clones de trending.
-
-### 2. Rate limiting
-
-GitHub limita las peticiones anónimas a **60 por hora** (y la Search API a solo **10 por minuto**). Para que el dashboard sea usable sin agotar la cuota:
-
-- **Caché en memoria** (5 min de vida) para no repetir peticiones idénticas.
-- **Indicador de cuota** en vivo, leído de los headers `X-RateLimit-Remaining` y `X-RateLimit-Reset`.
-- **Manejo explícito del error 403** con mensaje claro y tiempo de reset.
-- **Token opcional**: el usuario puede pegar su propio token personal para subir el límite a 5.000/hora. **El token vive solo en memoria del navegador**, nunca se incluye en el código (lo que sería un grave fallo de seguridad en un frontend público).
-
----
-
-## 🛠️ Stack
+## Stack
 
 - **React 18** + **Vite** — UI y tooling
 - **Recharts** — gráfico de lenguajes
@@ -44,7 +25,7 @@ GitHub limita las peticiones anónimas a **60 por hora** (y la Search API a solo
 
 ---
 
-## 📂 Estructura
+## Estructura
 
 ```
 src/
@@ -58,7 +39,7 @@ src/
 
 ---
 
-## 🚀 Cómo ejecutarlo
+## Cómo ejecutarlo
 
 Necesitas [Node.js](https://nodejs.org/) v18 o superior.
 
@@ -79,7 +60,7 @@ No necesitas ninguna clave ni configuración para empezar: funciona con la cuota
 
 ---
 
-## 🔑 Crear un token (opcional)
+## Crear un token (opcional)
 
 1. Ve a GitHub → Settings → Developer settings → **Personal access tokens** → Fine-grained tokens.
 2. Crea uno sin permisos especiales (solo lectura pública es suficiente).
@@ -87,13 +68,6 @@ No necesitas ninguna clave ni configuración para empezar: funciona con la cuota
 
 ---
 
-## 📝 Licencia
-
-MIT
-
----
-
 Construido por **Fernando Aguilera Simpson**
 [GitHub](https://github.com/FCoderN) · [LinkedIn](https://www.linkedin.com/in/fernando-aguilera-simpson/)
 
-*Sin afiliación con GitHub. Usa únicamente datos públicos de su API.*
